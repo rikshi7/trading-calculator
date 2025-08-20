@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <title>Калкулатор за Риск и Печалба</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="toggleTheme">🌙 Превключи тема</button>
+  </div>
+<div class="layout">
+
+ <!-- TradingView Advanced Chart Widget -->
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget" style="height:100%; width:100%"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+      {
+        "symbol": "BINANCE:BTCUSDT",
+        "allow_symbol_change": true,
+        "interval": "D",
+        "theme": "light",
+        "style": "1",
+        "locale": "bg",
+        "timezone": "Europe/Sofia",
+        "autosize": true,
+        "hide_side_toolbar": false,
+        "hide_top_toolbar": false,
+        "save_image": true,
+        "details": true,
+        "withdateranges": true
+      }
+      </script>
+    </div>
+
+
+  <div class="calculator">
+    <h2>📈 Калкулатор за Риск и Печалба</h2>
+
+    <label>Тип позиция:</label>
+    <select id="positionType">
+      <option value="long">Лонг</option>
+      <option value="short">Шорт</option>
+    </select>
+
+    <label>Валута:</label>
+    <select id="currency">
+      <option value="USDT">USDT</option>
+      <option value="USDC">USDC</option>
+      <option value="USD">USD</option>
+      <option value="BGN">BGN</option>
+      <option value="EUR">EUR</option>
+    </select>
+
+    <label>Инвестирана сума:</label>
+    <input type="number" id="capital" placeholder="напр. 1000">
+
+    <label>Ливъридж: <span id="leverageValue">5×</span></label>
+    <input type="range" id="leverage" min="1" max="20" value="5">
+
+    <label>Входна цена:</label>
+    <input type="number" id="entry" placeholder="напр. 10.00">
+
+    <label>Стоп цена:</label>
+    <input type="number" id="stop" placeholder="напр. 9.50">
+
+    <label>Целева цена:</label>
+    <input type="number" id="target" placeholder="напр. 12.00">
+
+    <div id="output"></div>
+  </div>
+
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
